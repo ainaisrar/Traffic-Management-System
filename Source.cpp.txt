@@ -1,0 +1,2475 @@
+#include<iostream>
+#include<string>
+#include<cstring>
+#include<fstream>
+
+using namespace std;
+template<typename T>
+void expand(T* arr, int& size)
+{
+    T* temp = new T[size * 2];
+    for (int i = 0; i < size; i++)
+    {
+        temp[i] = arr[i];
+    }
+    size = size * 2;
+    arr = temp;
+    delete arr;
+}
+
+void copystr(char* dest, const char* src) {
+    int i;
+    for (i = 0; src[i] != '\0'; i++) {
+        dest[i] = src[i];
+    }
+    dest[i] = '\0';
+}
+
+
+
+class Name {
+private:
+    char* fName;
+    char* lName;
+public:
+    Name(char* fN, char* lN);
+    // COPY CONSTRUCTOR
+    Name(const Name& obj1)
+    {
+
+        fName = new char[strlen(obj1.fName) + 1];
+        copystr(fName, obj1.fName);
+        lName = new char[strlen(obj1.lName) + 1];
+        copystr(lName, obj1.lName);
+    }
+    Name& operator=(const Name& other)
+    {
+        if (this != &other)
+        {
+            if (fName != nullptr)
+            {
+                delete[]fName;
+            }
+            if (lName != nullptr)
+            {
+                delete[]lName;
+            }
+            // Deep copy
+            fName = new char[strlen(other.fName) + 1];
+            copystr(fName, other.fName);
+            lName = new char[strlen(other.lName) + 1];
+            copystr(lName, other.lName);
+        }
+        return *this;
+
+    }
+    //SETTERS AND GETTERS
+    void setfname(char* a)
+    {
+        fName = a;
+    }
+    void setlname(char* b)
+    {
+        lName = b;
+    }
+    char* getfname()const
+    {
+        return fName;
+    }
+    char* getlname()const
+    {
+        return lName;
+    }
+    //DESTRUCTOR
+    ~Name()
+    {
+        if (fName != nullptr)
+        {
+            delete[]fName;
+        }
+        if (lName != nullptr)
+        {
+            delete[]lName;
+        }
+
+
+    }
+    //add following functions //Getter, Setters
+    //Destructor, Default Constructor, Copy Constructor,
+    friend ostream& operator<<(ostream& out, const Name& n);
+};
+// 2 IN 1 CONSTRUCTOR
+Name::Name(char* fN = nullptr, char* lN = nullptr)
+{
+    fName = fN;
+    lName = lN;
+}
+//FRIEND FUNCTION
+ostream& operator<<(ostream& out, const Name& n) {
+    out << n.fName << " " << n.lName << endl;
+    return out;
+}
+
+
+
+
+
+class Date {
+
+    int day;
+    int month;
+    int year;
+public:
+    // 2 IN 1 CONSTRUCTOR
+    Date(int a = 0, int b = 0, int c = 0)
+    {
+        day = a;
+        month = b;
+        year = c;
+    }
+    // SETTERS AND GETTERS
+    void setday(int a)
+    {
+        day = a;
+    }
+    void setmonth(int b)
+    {
+        month = b;
+    }
+    void setyear(int c)
+    {
+        year = c;
+    }
+    int getday()const
+    {
+        return day;
+    }
+    int getmonth()const
+    {
+        return month;
+    }
+    int getyear()const
+    {
+        return year;
+    }
+    //FOR OUTPUT
+    friend ostream& operator<<(ostream& out, const  Date& n)
+    {
+        out << n.getday() << "/" << n.getmonth() << "/" << n.getyear();
+        return out;
+    }
+
+    // INPUT STREAM OVERLOADING
+    friend istream& operator>>(istream& in, Date& n)
+    {
+        cout << "Enter day: ";
+        in >> n.day;
+
+        cout << "Enter month: ";
+        in >> n.month;
+
+        cout << "Enter year: ";
+        in >> n.year;
+
+        return in;
+    }
+    //add constructurs getter setters and stream output function, which output date in given
+    //format day / Mon / Year
+};
+
+
+
+
+
+
+
+class mTime {
+public:
+    int hour;
+    int min;
+    int sec;
+    //2 IN 1 CONSTRUCTOR
+    mTime(int a = 0, int b = 0, int c = 0)
+    {
+        hour = a;
+        min = b;
+        sec = c;
+    }
+    // SETTERS AMD GETTERS
+    void sethour(int a)
+    {
+        hour = a;
+    }
+    void setmin(int b)
+    {
+        min = b;
+    }
+    void setsec(int c)
+    {
+        sec = c;
+    }
+    int gethour()const
+    {
+        return hour;
+    }
+    int getmin()const
+    {
+        return min;
+    }
+    int getsec()const
+    {
+        return sec;
+    }//FRIEND TO OUTPUT
+    friend ostream& operator<<(ostream& out, const mTime& n)
+    {
+        out << "mTime: " << n.gethour() << ":" << n.getmin() << ":" << n.getsec();
+        return out;
+    }
+    // INPUT STREAM OVERLOADING
+    friend istream& operator>>(istream& in, mTime& n)
+    {
+        cout << "Enter hour: ";
+        in >> n.hour;
+
+        cout << "Enter minutes: ";
+        in >> n.min;
+
+        cout << "Enter seconds: ";
+        in >> n.sec;
+
+        return in;
+    }
+    //add constructurs getter setters and stream output function, which output time in given
+    //format Hr : Min: Sec
+};
+
+
+
+
+
+class Service {
+    char* source;
+    char* destination;
+    float distance; //in km
+    Date bookingDate;
+    mTime bookingTime;
+    bool status; // false for pending, true if complete
+    float fuelrate;
+    int cId; // Customer Id who booked the ride
+    int dId; // Driver Id
+    int vId; // vehicle Id
+    float driverRanking;      // Driver ranking (0 to 5)
+    float vehicleRanking;     // Vehicle ranking (0 to 5)
+    int  type;//1 for ride 2 for Delivery
+    //you can add more members here if required
+    //add member functions
+public:
+
+    int generate()
+    {
+        srand(time(0));//give diff value everytime
+        return (rand() % 9000) + 1000;
+    }
+    // Constructor
+    Service(const char* src = "", const char* dest = "", float dist = 0.0, const Date& date = Date(),
+        const mTime& time = mTime(), bool stat = false, float rate = 0.0, int customerId = 0,
+        int driverId = 0, int vehicleId = 0, float dr = 0.0, float vr = 0.0, int typein = 1)
+    {
+        distance = dist;
+        bookingDate = date;
+        bookingTime = time;
+        fuelrate = rate;
+        status = stat;
+        cId = customerId;
+        dId = driverId;
+        vId = vehicleId;
+        driverRanking = dr;
+        vehicleRanking = vr;
+        type = typein;
+        // Allocate and copy source
+        source = new char[strlen(src) + 1];
+        copystr(source, src);
+
+        // Allocate and copy destination
+        destination = new char[strlen(dest) + 1];
+        copystr(destination, dest);
+    }
+
+    // Destructor
+    ~Service() {
+        delete[] source;
+        delete[] destination;
+    }
+
+    // Copy constructor (deep copy)
+    Service(const Service& other) : distance(other.distance), bookingDate(other.bookingDate), bookingTime(other.bookingTime),
+        status(other.status), cId(other.cId), dId(other.dId), vId(other.vId), fuelrate(other.fuelrate), driverRanking(other.driverRanking), vehicleRanking(other.vehicleRanking) {
+
+        // Deep copy of source
+        source = new char[strlen(other.source) + 1];
+        copystr(source, other.source);
+
+        // Deep copy of destination
+        destination = new char[strlen(other.destination) + 1];
+        copystr(destination, other.destination);
+    }
+
+    // Assignment operator (deep copy)
+    Service& operator=(const Service& other)
+    {
+        if (this != &other)
+        {
+            // Clean up existing memory
+            delete[] source;
+            delete[] destination;
+
+            // Deep copy of other member variables
+            distance = other.distance;
+            bookingDate = other.bookingDate;
+            bookingTime = other.bookingTime;
+            status = other.status;
+            cId = other.cId;
+            dId = other.dId;
+            vId = other.vId;
+            driverRanking = other.driverRanking;
+            vehicleRanking = other.vehicleRanking;
+            // Deep copy of source and destination
+            source = new char[strlen(other.source) + 1];
+            copystr(source, other.source);
+            destination = new char[strlen(other.destination) + 1];
+            copystr(destination, other.destination);
+        }
+        return *this;
+    }
+
+    // Setters
+    void setDriverRanking(float rank) {
+        if (rank >= 0.0 && rank <= 5.0) {
+            driverRanking = rank;
+        }
+        else {
+            cout << "Invalid driver ranking. Must be between 0.0 and 5.0." << endl;
+        }
+    }
+    void setVehicleRanking(float rank) {
+        if (rank >= 0.0 && rank <= 5.0) {
+            vehicleRanking = rank;
+        }
+        else {
+            cout << "Invalid vehicle ranking. Must be between 0.0 and 5.0." << endl;
+        }
+    }
+    void setFuelRate(float rate) {
+        if (rate >= 0.0) {
+            fuelrate = rate;
+        }
+        else {
+            std::cout << "Invalid fuel rate. Must be non-negative." << std::endl;
+        }
+    }
+    void setSource(const char* src)
+    {
+        delete[] source;
+        source = new char[strlen(src) + 1];
+        copystr(source, src);
+    }
+
+    void setDestination(const char* dest)
+    {
+        delete[] destination;
+        destination = new char[strlen(dest) + 1];
+        copystr(destination, dest);
+    }
+
+    void setDistance(float dist)
+    {
+        distance = dist;
+    }
+
+    void setBookingDate(const Date& date)
+    {
+        bookingDate = date;
+    }
+
+    void setBookingTime(const mTime& time) {
+        bookingTime = time;
+    }
+
+    void setStatus(bool stat) {
+        status = stat;
+    }
+
+    void setCustomerId(int id) {
+        cId = id;
+    }
+
+    void setDriverId(int id) {
+        dId = id;
+    }
+
+    void setVehicleId(int id) {
+        vId = id;
+    }
+
+    // Getters
+    float getDriverRanking() const {
+        return driverRanking;
+    }
+    float getFuelRate() const {
+        return fuelrate;
+    }
+    float getVehicleRanking() const {
+        return vehicleRanking;
+    }
+
+    const char* getSource() const {
+        return source;
+    }
+
+    const char* getDestination() const {
+        return destination;
+    }
+
+    float getDistance() const {
+        return distance;
+    }
+
+    Date getBookingDate() const {
+        return bookingDate;
+    }
+
+    mTime getBookingTime() const {
+        return bookingTime;
+    }
+    int getType() {
+        return type;
+    }
+    bool getStatus() const {
+        return status;
+    }
+
+    int getCustomerId() const {
+        return cId;
+    }
+
+    int getDriverId() const {
+        return dId;
+    }
+
+    int getVehicleId() const {
+        return vId;
+    }
+    friend ostream& operator<<(ostream& out, const Service& n) {
+        out << "Source: " << n.source << "\nDestination: " << n.destination
+            << "\nDistance: " << n.distance << " km\nFuel Rate: " << n.fuelrate
+            << "\nDriver Ranking: " << n.driverRanking << "\nVehicle Ranking: " << n.vehicleRanking
+            << "\nStatus: ";
+        if (n.status == true) {
+            out << "Complete";
+        }
+        else {
+            out << "Pending";
+        }
+
+        out << "\nBooking Date: " << n.bookingDate << "\nBooking Time: " << n.bookingTime << endl;
+        return out;
+    }
+};
+
+
+
+
+
+
+class Ride : public Service {
+    int noofPassengers; // false for pending,true if complete
+    char* rideType; // intercity, intracity
+    float DriverRanking; // 0 to 5 scale (worst to best)
+    float VehicleRanking; // 0 to 5 scale (worst to best)
+    //you can add more members here if required
+    //add member functions
+public:
+    // 2-in-1 Constructor
+    Ride(const char* src = "", const char* dest = "", float dist = 0.0, const Date& date = Date(),
+        const mTime& time = mTime(), bool stat = false, float rate = 0.0, int customerId = 0,
+        int driverId = 0, int vehicleId = 0, float driverRank = 0.0, float vehicleRank = 0.0,
+        int passengers = 0, const char* type = "", int typein = 1)
+        : Service(src, dest, dist, date, time, stat, rate, customerId, driverId, vehicleId, driverRank, vehicleRank, typein)
+    {
+        noofPassengers = passengers;
+
+        rideType = new char[strlen(type) + 1];
+        copystr(rideType, type);
+
+        DriverRanking = driverRank;
+        VehicleRanking = vehicleRank;
+    }
+
+    //copy constructor
+    Ride(const Ride& other) : Service(other)  // Use base class copy constructor (might not work properly)
+    {
+        noofPassengers = other.noofPassengers;
+        DriverRanking = other.DriverRanking;
+        VehicleRanking = other.VehicleRanking;
+
+        // Deep copy of ride type
+        rideType = new char[strlen(other.rideType) + 1];
+        copystr(rideType, other.rideType);
+    }
+
+    Ride& operator=(const Ride& other)
+    {
+        if (this != &other)
+        {
+            // Call base class assignment operator
+            Service::operator=(other);
+
+            // Clean up existing ride type
+            delete[] rideType;
+
+            // Copy other members
+            noofPassengers = other.noofPassengers;
+            DriverRanking = other.DriverRanking;
+            VehicleRanking = other.VehicleRanking;
+
+            // Deep copy of ride type
+            rideType = new char[strlen(other.rideType) + 1];
+            copystr(rideType, other.rideType);
+        }
+        return *this;
+    }
+
+    // Getters and Setters
+    int getNoofPassengers() const
+    {
+        return noofPassengers;
+    }
+    void setNoofPassengers(int a)
+    {
+        noofPassengers = a;
+    }
+
+    const char* getRideType() const
+    {
+        return rideType;
+    }
+    void setRideType(const char* type)
+    {
+        delete[] rideType;
+        rideType = new char[strlen(type) + 1];
+        copystr(rideType, type);
+    }
+
+    float getDriverRanking() const
+    {
+        return DriverRanking;
+    }
+    void setDriverRanking(float b)
+    {
+        DriverRanking = b;
+    }
+
+    float getVehicleRanking() const
+    {
+        return VehicleRanking;
+    }
+    void setVehicleRanking(float c)
+    {
+        VehicleRanking = c;
+    }
+
+    // Destructor
+    ~Ride() {
+        delete[] rideType;
+    }
+
+};
+
+
+
+
+
+class Delivery : public Service {
+    float goodsWeight; // Weight of goods in Kg
+    char* goodsType; //type of goods food,
+    //furniture, petroleum, chemicals, etc.
+    //you can add more members here if required
+    //add member functions
+    // 2-in-1 Constructor
+public:
+    Delivery(const char* src = "", const char* dest = "", float dist = 0.0, const Date& date = Date(),
+        const mTime& time = mTime(), bool stat = false, float rate = 0.0, int customerId = 0,
+        int driverId = 0, int vehicleId = 0, float driverRank = 0.0, float vehicleRank = 0.0,
+        float weight = 0.0, const char* type = "", int typein = 1)
+        : Service(src, dest, dist, date, time, stat, rate, customerId, driverId, vehicleId, driverRank, vehicleRank, typein)
+    {
+        goodsWeight = weight;
+        goodsType = new char[strlen(type) + 1];
+        copystr(goodsType, type);
+    }
+
+
+
+    // Copy Constructor
+    Delivery(const Delivery& other) : Service(other)  // Use base class copy constructor(might cause issue later)
+    {
+        goodsWeight = other.goodsWeight;
+
+        // Deep copy of goods type
+        goodsType = new char[strlen(other.goodsType) + 1];
+        copystr(goodsType, other.goodsType);
+    }
+
+    Delivery& operator=(const Delivery& other)
+    {
+        if (this != &other)
+        {
+            // Call base class assignment operator
+            Service::operator=(other);
+
+            // Clean up existing goods type
+            delete[] goodsType;
+
+            // Copy other members
+            goodsWeight = other.goodsWeight;
+
+            // Deep copy of goods type
+            goodsType = new char[strlen(other.goodsType) + 1];
+            copystr(goodsType, other.goodsType);
+        }
+        return *this;
+    }
+
+    // Destructor
+    ~Delivery()
+    {
+        delete[] goodsType;
+    }
+
+    // Getters and Setters
+    float getGoodsWeight() const
+    {
+        return goodsWeight;
+    }
+    void setGoodsWeight(float weight)
+    {
+        goodsWeight = weight;
+    }
+
+
+    const char* getGoodsType() const
+    {
+        return goodsType;
+
+    }
+    void setGoodsType(const char* type)
+    {
+        if (goodsType != nullptr)
+            delete[] goodsType;
+        goodsType = new char[strlen(type) + 1];
+        copystr(goodsType, type);
+    }
+};
+
+
+
+
+
+
+class Person {
+private:
+    Name pName;
+    Date DOB;
+    int Age;
+    int Nid;
+public:
+    //2 in 1 constructor
+    Person(Name name = Name(), Date date = Date(), int ag = 0, int nid = 0)
+    {
+        pName = name;
+        DOB = date;
+        Age = ag;
+        Nid = nid;
+    }
+
+    // Copy constructor
+    Person(const Person& other)
+    {
+        pName = other.pName;  // Uses Name's assignment operator
+        DOB = other.DOB;      // Uses Date's assignment operator
+        Age = other.Age;
+        Nid = other.Nid;
+    }
+    // GENERATE ID
+    int generate()
+    {
+        srand(time(0));//give diff value everytime
+        return (rand() % 9000) + 1000;
+    }
+    // Destructor
+    ~Person()
+    {
+        // No dynamic memory directly in Person class
+        // Name class handles its own memory cleanup
+    }
+
+
+
+    //GETTERS AND SETTERS
+    void setage(int a)
+    {
+        Age = a;
+    }
+    void setnid(int b)
+    {
+        Nid = b;
+    }
+    int getage()
+    {
+        return Age;
+    }
+    int getnid()
+    {
+        return Nid;
+    }
+    // Additional getters and setters
+    void setName(const Name& name)
+    {
+        pName = name;
+    }
+    void setDOB(const Date& dob)
+    {
+        DOB = dob;
+    }
+
+    Name getName() const
+    {
+        return pName;
+    }
+    Date getDOB() const
+    {
+        return DOB;
+    }
+
+    // Output operator
+    friend ostream& operator<<(ostream& out, const Person& p)
+    {
+        out << "Person Information:" << endl;
+        out << "Name: " << p.pName;
+        out << "Date of Birth: " << p.DOB << endl;
+        out << "Age: " << p.Age << endl;
+        out << "National ID: " << p.Nid << endl;
+        return out;
+    }
+    // Assignment operator
+    Person& operator=(const Person& other)
+    {
+
+
+        pName = other.pName;
+        DOB = other.DOB;
+        Age = other.Age;
+        Nid = other.Nid;
+
+        return *this;
+    }
+    void print() {
+        cout << "Person Information:" << endl;
+        cout << "Name: " << pName;
+        cout << "Date of Birth: " << DOB << endl;
+        cout << "Age: " << Age << endl;
+        cout << "National ID: " << Nid << endl;
+    }
+    //add following functions in this class
+    // //Getter, Setters
+    //Destructor, Default and Parametrized Constructor, Copy Constructor, Output operator
+    //(print information of person)
+};
+
+class Customer : public Person {
+private:
+    int cId;
+    // Unique and assigned first time when customer makes first service request
+    Service** bookingHistory;
+    int size;
+    int numofServices;
+public:
+    // 2-in-1 constructor
+    Customer(Name name = Name(), Date dob = Date(), int age = 0, int nid = 0) : Person(name, dob, age, nid) {
+        cId = generate();
+        size = 10;
+        numofServices = 0;
+        bookingHistory = new Service * [size];
+    }
+
+    // INSERT A SERVICE
+    void  insert(Service* arr)
+    {
+        bookingHistory[numofServices] = arr;
+        numofServices++;
+
+    }
+    //PRINT THE SERVICES
+    void printservives()
+    {
+        cout << "the services are:" << endl;
+        for (int i = 0; i < numofServices; i++)
+        {
+            cout << *(bookingHistory[i]) << " ";
+        }
+    }
+    // Setter for cId
+    void setCustomerId(int customerId) {
+        cId = customerId;
+    }
+    // Setter for bookingHistory
+    void setBookingHistory(Service** history) {
+        bookingHistory = history;
+    }
+    // Getter for cId
+    int getCustomerId() const {
+        return cId;
+    }
+    // Getter for bookingHistory
+    Service** getBookingHistory() const {
+        return bookingHistory;
+    }
+
+    // Overloading the << operator to print Customer details
+    friend ostream& operator<<(ostream& os, Customer& obj) {
+        // Call the Person's print function to print the base information
+        obj.print();  // This will print the Person's details using the updated print method
+        os << "Customer ID: " << obj.cId << endl;
+        //  obj.printServices(os);  // Print the customer's booking history
+        return os;
+    }
+    //shawaiz will do the following
+    void writefile() {
+
+    }
+    void readfile() {
+
+    }
+
+    //Maintain and Update history of customer for each service (ride or goods
+    // transportation order) by adding address of service in dynamic array.
+    //you can add more members here if required public
+
+    //add following functions in this class
+    // //Getter, Setters
+    //Destructor, Default and Parametrized Constructor, Copy Constructor, Output operator
+    //(print complete information of customer including history if any)
+};
+
+class Driver : public Person {
+private:
+    int dId;
+    char** LicencesList;
+    int noofLicences;
+    float overallRanking;
+    float salary;
+    int experience;
+    int status; // 1 for free, 2 if booked and 3 if canceled
+    Service** serviceHistory;
+    //Add services address in the array for tracking complete information of service.
+public:
+    // Default Constructor
+    Driver()
+    {
+        dId = 0;
+        LicencesList = nullptr;
+        noofLicences = 0;
+        overallRanking = 0;
+        salary = 0;
+        experience = 0;
+        status = 1;
+        serviceHistory = nullptr;
+
+
+    }
+    // Parameterized Constructor
+    Driver(Name name, Date dob, int age, int nid,
+        char** licencesList, int licencesCount, float ranking,
+        float driverSalary, int driverExperience, int driverStatus) : Person(name, dob, age, nid)
+    {
+        dId = generate();
+        LicencesList = licencesList;
+        noofLicences = licencesCount;
+        overallRanking = ranking;
+        salary = driverSalary;
+        experience = driverExperience;
+        status = driverStatus;
+        serviceHistory = nullptr;
+    }
+    // Getters
+    int getDriverId() const {
+        return dId;
+    }
+    char** getLicencesList() const
+    {
+        return LicencesList;
+    }
+    int getNoOfLicences() const {
+        return noofLicences;
+    }
+    float getOverallRanking() const {
+        return overallRanking;
+
+    }
+    float getSalary() const {
+        return salary;
+    }
+    int getExperience() const {
+        return experience;
+    }
+    int getStatus() const {
+        return status;
+    }
+    Service** getServiceHistory() const {
+        return serviceHistory;
+    }
+    // Setters
+    void setDriverId(int driverId) {
+        dId = driverId;
+    }
+    void setLicencesList(char** licencesList, int licencesCount) {
+        LicencesList = licencesList;
+        noofLicences = licencesCount;
+    }
+    void setOverallRanking(float ranking) {
+        overallRanking = ranking;
+    }
+    void setSalary(float driverSalary) {
+        salary = driverSalary;
+    }
+    void setExperience(int driverExperience) {
+        experience = driverExperience;
+    }
+    void setStatus(int driverStatus) {
+        status = driverStatus;
+    }
+    void setServiceHistory(Service** history) {
+        serviceHistory = history;
+    }
+    //add following functions in this class
+    //Getter, Setters
+    //Destructor, Default and Parameterized Constructor, Copy Constructor,
+    //Output operator
+    //(prints complete information of Driver)
+     // Output operator (<<) for Driver
+    friend ostream& operator<<(ostream& os, Driver& obj) {
+        // Print Person's details using the print method from the base class
+        obj.print();
+
+        // Print Driver-specific details
+        os << "Driver ID: " << obj.dId << endl;
+        os << "Licences List: ";
+        for (int i = 0; i < obj.noofLicences; i++) {
+            os << obj.LicencesList[i] << " ";
+        }
+        os << endl;
+        os << "Overall Ranking: " << obj.overallRanking << endl;
+        os << "Salary: " << obj.salary << endl;
+        os << "Experience: " << obj.experience << " years" << endl;
+        os << "Status: ";
+        switch (obj.status) {
+        case 1:
+            os << "Free";
+            break;
+        case 2:
+            os << "Booked";
+            break;
+        case 3:
+            os << "Canceled";
+            break;
+        default:
+            os << "Unknown";
+            break;
+        }
+        os << endl;
+
+        // Print service history if it exists
+        if (obj.serviceHistory) {
+            os << "Service History: ";
+            for (int i = 0; obj.serviceHistory[i] != nullptr; i++) {
+                os << *(obj.serviceHistory[i]) << " ";
+            }
+            os << endl;
+        }
+        else {
+            os << "No service history available." << endl;
+        }
+
+        return os;
+    }
+
+};
+
+
+
+
+
+class Feature {
+    int fId;
+    char* description;
+    float cost;
+public:
+    Feature() : fId(0), description(nullptr), cost(0) {}
+
+    // Parameterized Constructor
+    Feature(int featureId, const char* desc, float featureCost) : fId(featureId), cost(featureCost) {
+        description = new char[strlen(desc) + 1];
+        copystr(description, desc);
+    }
+    // Copy Constructor
+    Feature(const Feature& other) : fId(other.fId), cost(other.cost) {
+        description = new char[strlen(other.description) + 1];
+        copystr(description, other.description);
+    }
+    ~Feature() {
+        delete[] description;
+    }
+
+    // Getters
+    int getFeatureId() const {
+        return fId;
+    }
+    const char* getDescription() const {
+        return description;
+    }
+    float getCost() const {
+        return cost;
+    }
+
+    // Setters
+    void setFeatureId(int featureId) {
+        fId = featureId;
+    }
+    void setDescription(const char* desc) {
+        delete[] description;
+        description = new char[strlen(desc) + 1];
+        copystr(description, desc);
+    }
+    void setCost(float featureCost) {
+        cost = featureCost;
+    }
+    //you can add more members here if required
+    //add member functions
+};
+
+class Vehicle {
+    int vId;
+    int registrationNo;
+    float avgMileage;
+    char* LicenceType; // License required for driving the vehicle
+    bool status; // false for free, true if booked in a service already
+    char* fueltype;
+    float overallRanking;
+    Date manufacturingDate;
+    Feature* list;
+    Service** serviceHistory;
+    int servicescount;
+    int servicessize;
+public:
+    char* getLicenceType() {
+        return LicenceType;
+    }
+    Vehicle(int v = 0, int reg = 0, float avg = 0, char* type = nullptr, char* fuel = nullptr, float rank = 0, Date manufacturingDate = Date())
+    {
+        status = false;
+        vId = v;
+        registrationNo = reg;
+        avgMileage = avg;
+        LicenceType = new char[strlen(type) + 1];
+        copystr(LicenceType, type);
+        fueltype = new char[strlen(fuel) + 1];
+        copystr(fueltype, fuel);
+        overallRanking = rank;
+        list = nullptr;
+        servicessize = 10;
+        servicescount = 0;
+        serviceHistory = new Service * [servicessize];
+
+    }
+    float calculateRideFare(Ride* rideService) {
+        // Base fare for a ride service
+        double baseFare = 10.0;  // Base fare for ride
+        double distanceFare = rideService->getNoofPassengers() * rideService->getDistance() * 2.0;  // $2 per km per passenger
+
+        // Calculate fuel fare based on the vehicle's mileage and fuel rate
+        double fuelFare = rideService->getDistance() / avgMileage * rideService->getFuelRate();
+
+        // Adjust the fare based on driver and vehicle rankings (0 to 5 scale)
+        double rankingFactor = 1.0 + (rideService->getDriverRanking() - 3.0) * 0.1 + (rideService->getVehicleRanking() - 3.0) * 0.1;
+
+        // Calculate total fare for ride
+        double totalFare = (baseFare + distanceFare + fuelFare) * rankingFactor;
+
+        return totalFare;
+    }
+    double calculateDeliveryFare(Delivery* deliveryService) {
+        // Base fare for delivery
+        double baseFare = 5.0;  // Base fare for delivery
+        double distanceFare = deliveryService->getDistance() * 1.5;  // Assume $1.5 per km for delivery
+        double fuelFare = deliveryService->getDistance() / avgMileage * deliveryService->getFuelRate();
+
+        // Add weight factor
+        double weightFactor = deliveryService->getGoodsWeight() / 10.0; // Assume $1 per 10 kg
+        baseFare += weightFactor;
+
+        // Add extra fee for hazardous goods
+        if (strcmp(deliveryService->getGoodsType(), "hazardous") == 0) {
+            baseFare += 15.0;
+        }
+
+        // Calculate total fare for delivery
+        double totalFare = baseFare + distanceFare + fuelFare;
+
+        return totalFare;
+    }
+    bool getStatus() {
+        return status;
+    }
+    void setStatus(bool statusin) {
+        status = statusin;
+    }
+
+    int getVehicleId() {
+        return vId;
+    }
+    float getOverallRanking() {
+        return overallRanking;
+    }
+    void addservices(int customerId = 0) {
+
+        // Get service details from user
+        char source[100], destination[100];
+        float distance, fuelrate;
+        bool status;
+        int driverId;
+
+        cout << "Enter source location: ";
+        cin.ignore();
+        cin.getline(source, 100);
+
+        cout << "Enter destination: ";
+        cin.getline(destination, 100);
+
+        cout << "Enter distance (km): ";
+        cin >> distance;
+
+        cout << "Enter fuel rate: ";
+        cin >> fuelrate;
+
+        cout << "Enter driver ID: ";
+        cin >> driverId;
+
+        // Get current date
+        int day, month, year;
+        cout << "Enter booking date (day month year): ";
+        cin >> day >> month >> year;
+        Date bookingDate(day, month, year);
+
+        // Get current time
+        int hour, min, sec;
+        cout << "Enter booking time (hour minute second): ";
+        cin >> hour >> min >> sec;
+        mTime bookingTime(hour, min, sec);
+
+        // Set initial status as pending (false)
+        status = false;
+
+        // Create new service and add to history
+        serviceHistory[servicescount] = new Service(
+            source,
+            destination,
+            distance,
+            bookingDate,
+            bookingTime,
+            status,
+            fuelrate,
+            customerId,
+            driverId,
+            vId  // Use this vehicle's ID
+        );
+
+        servicescount++;
+        cout << "Service added successfully!" << endl;
+    }
+    friend ostream& operator<<(ostream& os, const Vehicle& obj) {
+        os << "\n----- Vehicle Details -----" << endl;
+        os << "Vehicle ID: " << obj.vId << endl;
+        os << "Registration Number: " << obj.registrationNo << endl;
+        os << "Average Mileage: " << obj.avgMileage << " km/l" << endl;
+        os << "License Type Required: " << obj.LicenceType << endl;
+        if (obj.status) {
+            os << "Status: " << "Booked" << endl;
+        }
+        else {
+            os << "Status: " << "Available" << endl;
+        }
+        os << "Fuel Type: " << obj.fueltype << endl;
+        os << "Overall Ranking: " << obj.overallRanking << "/5" << endl;
+        os << "Manufacturing Date: " << obj.manufacturingDate << endl;
+
+
+        if (obj.list != nullptr) {
+            os << "\nFeatures:" << endl;
+            //complete later
+        }
+
+        // Print service history if available
+        if (obj.serviceHistory != nullptr && obj.servicescount > 0) {
+            os << "\nService History:" << endl;
+            os << "Total Services: " << obj.servicescount << endl;
+            for (int i = 0; i < obj.servicescount; i++) {
+                os << "\nService " << (i + 1) << ":" << endl;
+                if (obj.serviceHistory[i] != nullptr) {
+                    os << *(obj.serviceHistory[i]);  // Using Service class's ostream operator
+                }
+            }
+        }
+        else {
+            os << "\nNo service history available" << endl;
+        }
+
+        os << "--------------------------------" << endl;
+        return os;
+    }
+
+    //Add services address in the array for tracking complete information of service.
+    //you can add more members here if required
+    //add member functions
+    // Add these methods to the Vehicle class
+
+// Getters
+    int getRegistrationNo() const {
+        return registrationNo;
+    }
+
+    float getAvgMileage() const {
+        return avgMileage;
+    }
+
+    void setAvgMileage(float mileage) {
+        if (mileage >= 0) {
+            avgMileage = mileage;
+        }
+        else {
+            cout << "Invalid mileage. Must be non-negative." << endl;
+        }
+    }
+
+    char* getFuelType() const {
+        return fueltype;
+    }
+
+    void setFuelType(const char* newFuelType) {
+        if (newFuelType != nullptr) {
+            // Delete existing fuel type
+            delete[] fueltype;
+
+            // Allocate new memory and copy
+            fueltype = new char[strlen(newFuelType) + 1];
+            copystr(fueltype, newFuelType);
+        }
+    }
+
+    Date getManufacturingDate() const {
+        return manufacturingDate;
+    }
+
+    void setManufacturingDate(const Date& date) {
+        manufacturingDate = date;
+    }
+
+    Feature* getFeaturesList() const {
+        return list;
+    }
+
+    void setFeaturesList(Feature* newList) {
+        list = newList;
+    }
+
+    Service** getServiceHistory() const {
+        return serviceHistory;
+    }
+
+    int getServicesCount() const {
+        return servicescount;
+    }
+
+    int getServicesSize() const {
+        return servicessize;
+    }
+
+    void addServiceToHistory(Service* service) {
+        // Check if we need to resize the array
+        if (servicescount >= servicessize) {
+            // Resize strategy: Increase array size
+            Service** temp = new Service * [servicessize * 2];
+
+            // Copy existing services
+            for (int i = 0; i < servicescount; i++) {
+                temp[i] = serviceHistory[i];
+            }
+
+            // Delete old array and update pointers
+            delete[] serviceHistory;
+            serviceHistory = temp;
+            servicessize *= 2;
+        }
+
+        // Add new service
+        serviceHistory[servicescount++] = service;
+    }
+
+    // Enhanced setter for license type with validation
+    void setLicenceType(const char* newLicenceType) {
+        if (newLicenceType != nullptr) {
+            // Delete existing license type
+            delete[] LicenceType;
+
+            // Allocate new memory and copy
+            LicenceType = new char[strlen(newLicenceType) + 1];
+            copystr(LicenceType, newLicenceType);
+        }
+    }
+
+    // Setter for overall ranking with range validation
+    void setOverallRanking(float ranking) {
+        if (ranking >= 0 && ranking <= 5) {
+            overallRanking = ranking;
+        }
+        else {
+            cout << "Invalid ranking. Must be between 0 and 5." << endl;
+        }
+    }
+
+    // Destructor to properly free dynamically allocated memory
+    ~Vehicle() {
+        delete[] LicenceType;
+        delete[] fueltype;
+
+        // Free service history
+        for (int i = 0; i < servicescount; i++) {
+            delete serviceHistory[i];
+        }
+        delete[] serviceHistory;
+    }
+
+    // Copy constructor
+    Vehicle(const Vehicle& other) {
+        // Deep copy of all members
+        vId = other.vId;
+        registrationNo = other.registrationNo;
+        avgMileage = other.avgMileage;
+        status = other.status;
+        overallRanking = other.overallRanking;
+        manufacturingDate = other.manufacturingDate;
+
+        // Deep copy of dynamically allocated members
+        LicenceType = new char[strlen(other.LicenceType) + 1];
+        copystr(LicenceType, other.LicenceType);
+
+        fueltype = new char[strlen(other.fueltype) + 1];
+        copystr(fueltype, other.fueltype);
+
+        // Copy service history
+        servicessize = other.servicessize;
+        servicescount = other.servicescount;
+        serviceHistory = new Service * [servicessize];
+        for (int i = 0; i < servicescount; i++) {
+            serviceHistory[i] = new Service(*(other.serviceHistory[i]));
+        }
+
+        // Copy features list (you might need to implement a deep copy for Feature)
+        list = other.list ? new Feature(*other.list) : nullptr;
+    }
+
+    // Assignment operator
+    Vehicle& operator=(const Vehicle& other) {
+        if (this != &other) {
+            // Free existing resources
+            delete[] LicenceType;
+            delete[] fueltype;
+            for (int i = 0; i < servicescount; i++) {
+                delete serviceHistory[i];
+            }
+            delete[] serviceHistory;
+            delete list;
+
+            // Copy from other object
+            vId = other.vId;
+            registrationNo = other.registrationNo;
+            avgMileage = other.avgMileage;
+            status = other.status;
+            overallRanking = other.overallRanking;
+            manufacturingDate = other.manufacturingDate;
+
+            // Deep copy of dynamically allocated members
+            LicenceType = new char[strlen(other.LicenceType) + 1];
+            copystr(LicenceType, other.LicenceType);
+
+            fueltype = new char[strlen(other.fueltype) + 1];
+            copystr(fueltype, other.fueltype);
+
+            // Copy service history
+            servicessize = other.servicessize;
+            servicescount = other.servicescount;
+            serviceHistory = new Service * [servicessize];
+            for (int i = 0; i < servicescount; i++) {
+                serviceHistory[i] = new Service(*(other.serviceHistory[i]));
+            }
+
+            // Copy features list (you might need to implement a deep copy for Feature)
+            list = other.list ? new Feature(*other.list) : nullptr;
+        }
+        return *this;
+    }
+};
+//add Complete Hierarchy of vehicles based on their types and functions
+class LTV :public Vehicle
+{
+
+};
+class HTV :public Vehicle
+{
+
+
+};
+class Tractor :public Vehicle
+{
+
+};
+class PSV :public Vehicle
+{
+
+};
+class jeep :public Vehicle
+{
+
+};
+class rickshaw :public Vehicle
+{
+
+};
+
+class TMS {
+public:
+    Customer** c1;
+    Vehicle** v1;
+    Driver** d1;
+    Service** s1;
+    int size, size2, size3, size4;
+    int vcount, cuscount, dcount, scount;
+    TMS() {
+        size = 15;//size of c1
+        size2 = 20; // size of dv
+        size3 = 10; ;//size of d1
+        size4 = 100; //size of s1
+        c1 = new Customer * [size];
+        v1 = new Vehicle * [size2];
+        d1 = new Driver * [size3];
+        s1 = new Service * [size4];
+        vcount = 0;
+        cuscount = 0;
+        scount = 0;
+        dcount = 0;
+        readfile();
+        readVehicleFile();
+        readdriversfile();
+        readServicesFile();
+    }
+    void addDriver()
+    {
+        /* if (vcount == size) {
+             expand(c1, size);
+     }*/
+        cout << "\n Adding new driver" << endl;
+        int dId;
+        char** LicencesList;
+        int noofLicences;
+        float overallRanking;
+        float salary;
+        int experience;
+        int status; // 1 for free, 2 if booked and 3 if canceled
+        Service** serviceHistory;
+
+        cout << "Enter first name: ";
+        char* fn = new char[100];
+        char* ln = new char[100];
+        cin.ignore();
+        cin.getline(fn, 100);
+        cout << "Enter Last Name: ";
+        cin.getline(ln, 100);
+        Name name(fn, ln);
+
+        int day, month, year;
+        cout << "enter the day , month and year : ";
+        cin >> day >> month >> year;
+        Date DriverDate(day, month, year);
+
+        int age, nid;
+        cout << "Enter Age: ";
+        cin >> age;
+        cout << "Enter National ID: ";
+        cin >> nid;
+
+        cout << "Enter number of licences: ";
+        cin >> noofLicences;
+
+        LicencesList = new char* [noofLicences];
+        cin.ignore();
+        for (int i = 0; i < noofLicences; ++i)
+        {
+            LicencesList[i] = new char[100];
+            cout << "Enter licence " << i + 1 << ": ";
+            cin.getline(LicencesList[i], 100);
+        }
+        cout << "Enter overall ranking: ";
+        cin >> overallRanking;
+        cout << "Enter salary: ";
+        cin >> salary;
+        cout << "Enter years of experience: ";
+        cin >> experience;
+        //BY DEFAULT NEW DRIVER WILL ALWAYS BE FREE      
+        d1[dcount++] = new Driver(name, DriverDate, age, nid, LicencesList, noofLicences, overallRanking, salary, experience, 1);
+        writeDriversFile();
+        /*int noOfServices;
+        cout << "Enter number of services in service history: ";
+        cin >> noOfServices;
+
+        if (noOfServices > 0) {
+            serviceHistory = new Service * [noOfServices];
+            for (int i = 0; i < noOfServices; ++i) {
+                serviceHistory[i] = new Service();
+            }
+        }*/
+
+    }
+    void printDriver()
+    {
+        cout << "\n veiwing all of the drivers : " << endl;
+        for (int i = 0; i < dcount; i++)
+        {
+            cout << *(d1[i]) << endl;
+        }
+    }
+    void printDriverSpecific(int ID) {
+        if (dcount == 0) {
+            cout << "\nNo Driver Available." << endl;
+            return;
+        }
+        for (int i = 0; i < dcount; ++i) {
+            if (d1[i]->getDriverId() == ID) {
+                cout << *(d1[i]) << endl;
+                return;
+            }
+        }
+        cout << "Driver with same Id not found\n";
+    }
+    void printDriverMultipleLisences() {
+        if (dcount == 0) {
+            cout << "\nNo Driver Available." << endl;
+            return;
+        }
+        for (int i = 0; i < dcount; ++i) {
+            if (d1[i]->getNoOfLicences() > 1) {
+                cout << *(d1[i]) << endl;
+                return;
+            }
+        }
+    }
+
+    void writeDriversFile() {
+        fstream file;
+        file.open("drivers.txt", ios::out);
+        file << dcount << endl;
+        for (int i = 0; i < dcount; ++i) {
+            file << d1[i]->getName().getfname() << endl;
+            file << d1[i]->getName().getlname() << endl;
+            file << d1[i]->getDOB().getday() << endl;
+            file << d1[i]->getDOB().getmonth() << endl;
+            file << d1[i]->getDOB().getyear() << endl;
+            file << d1[i]->getage() << endl;
+            file << d1[i]->getnid() << endl;
+            file << d1[i]->getDriverId() << endl;
+            int noOfLicences = d1[i]->getNoOfLicences();
+            file << noOfLicences << endl;
+            char** licencesList = d1[i]->getLicencesList();
+            for (int j = 0; j < noOfLicences; ++j) {
+                file << licencesList[j] << endl;
+            }
+            file << d1[i]->getOverallRanking() << endl;
+            file << d1[i]->getSalary() << endl;
+            file << d1[i]->getExperience() << endl;
+            file << d1[i]->getStatus() << endl;
+        }
+        file.close();
+        cout << "Driver details written to file successfully." << endl;
+    }
+
+    void readdriversfile() {
+        fstream file;
+        file.open("drivers.txt", ios::in);
+        if (!file.is_open()) {
+            cout << "Unable to open drivers file\n";
+            return;
+        }
+
+        string temp, temp2;
+        getline(file, temp);
+        dcount = stoi(temp);
+
+        d1 = new Driver * [size3];
+
+        for (int i = 0; i < dcount; i++) {
+            getline(file, temp);
+            getline(file, temp2);
+            char* fN = new char[temp.length() + 1];
+            char* lN = new char[temp2.length() + 1];
+            copystr(fN, temp.c_str());
+            copystr(lN, temp2.c_str());
+            Name Nam(fN, lN);
+            int day, month, year;
+            getline(file, temp);
+            day = stoi(temp);
+            getline(file, temp);
+            month = stoi(temp);
+            getline(file, temp);
+            year = stoi(temp);
+            Date dat(day, month, year);
+            getline(file, temp);
+            int age = stoi(temp);
+            getline(file, temp);
+            int nid = stoi(temp);
+            getline(file, temp);
+            int driverId = stoi(temp);
+            getline(file, temp);
+            int noOfLicences = stoi(temp);
+            char** licencesList = new char* [noOfLicences];
+            for (int j = 0; j < noOfLicences; ++j) {
+                licencesList[j] = new char[100];
+                getline(file, temp);
+                copystr(licencesList[j], temp.c_str());
+            }
+            getline(file, temp);
+            float ranking = stof(temp);
+            getline(file, temp);
+            float salary = stof(temp);
+            getline(file, temp);
+            int experience = stoi(temp);
+            getline(file, temp);
+            int status = stoi(temp);
+            d1[i] = new Driver(Nam, dat, age, nid, licencesList, noOfLicences,
+                ranking, salary, experience, status);
+            d1[i]->setDriverId(driverId);
+        }
+        file.close();
+    }
+
+    void addVehicle() {
+        cout << "\nAdding New Vehicle" << endl;
+        int vId;
+        int registrationNo;
+        float avgMileage;
+        char* LicenceType; // License required for driving the vehicle
+        char* fueltype;
+        float overallRanking;
+        cout << "Enter Vehicle Id: ";
+        cin >> vId;
+        cout << "Enter Vehicle registrationNo: ";
+        cin >> registrationNo;
+        cout << "Enter Vehicle avgMileage: ";
+        cin >> avgMileage;
+        LicenceType = new char[100];
+        cout << "Enter Licence: ";
+        cin.ignore();
+        cin.getline(LicenceType, 100);
+        fueltype = new char[100];
+        cout << "Enter Fueltype: ";
+        cin.getline(fueltype, 100);
+
+        cout << "Enter Overall Ranking: ";
+        cin >> overallRanking;
+        int day, month, year;
+        cout << "enter the day , month and year : ";
+        cin >> day >> month >> year;
+        Date manufacturingDate(day, month, year);
+        v1[vcount++] = new Vehicle(vId, registrationNo, avgMileage, LicenceType, fueltype, overallRanking, manufacturingDate);
+        writeVehicleFile();
+    }
+    void printvehicle()
+    {
+        cout << "\n veiwing all of the vehicle : " << endl;
+        for (int i = 0; i < vcount; i++)
+        {
+            cout << *(v1[i]) << endl;
+        }
+    }
+    void printVehiceSpecific(int ID) {
+        if (vcount == 0) {
+            cout << "\nNo Vehicle Available." << endl;
+            return;
+        }
+        for (int i = 0; i < vcount; ++i) {
+            if (v1[i]->getVehicleId() == ID) {
+                cout << *(v1[i]) << endl;
+                return;
+            }
+        }
+        cout << "Vehicle with same Id not found\n";
+    }
+    void printvehiclecategory()
+    {
+        //rickshaw jeep psv tractor htv ltv
+        cout << "\n rickshaws : " << endl;
+        for (int i = 0; i < vcount; i++)
+        {
+            if (strcmp(v1[i]->getLicenceType(), "rickshaw") == 0)
+                cout << *(v1[i]) << endl;
+        }
+        cout << "\n jeeps : " << endl;
+        for (int i = 0; i < vcount; i++)
+        {
+            if (strcmp(v1[i]->getLicenceType(), "jeep") == 0)
+                cout << *(v1[i]) << endl;
+        }
+        cout << "\n psvs : " << endl;
+        for (int i = 0; i < vcount; i++)
+        {
+            if (strcmp(v1[i]->getLicenceType(), "psv") == 0)
+                cout << *(v1[i]) << endl;
+        }
+        cout << "\n tractors : " << endl;
+        for (int i = 0; i < vcount; i++)
+        {
+            if (strcmp(v1[i]->getLicenceType(), "tractor") == 0)
+                cout << *(v1[i]) << endl;
+        }
+        cout << "\n htvs : " << endl;
+        for (int i = 0; i < vcount; i++)
+        {
+            if (strcmp(v1[i]->getLicenceType(), "htv") == 0)
+                cout << *(v1[i]) << endl;
+        }
+        cout << "\n ltvs : " << endl;
+        for (int i = 0; i < vcount; i++)
+        {
+            if (strcmp(v1[i]->getLicenceType(), "ltv") == 0)
+                cout << *(v1[i]) << endl;
+        }
+    }
+
+
+
+
+    void addCustomer() {
+        cout << "\nAdding New Customer" << endl;
+        cout << "Enter first name: ";
+        char* fn = new char[100];
+        char* ln = new char[100];
+        cin.ignore();
+        cin.getline(fn, 100);
+        cout << "Enter Last Name: ";
+        cin.getline(ln, 100);
+
+        Name name(fn, ln);
+        int day, month, year;
+        cout << "enter the day , month and year : ";
+        cin >> day >> month >> year;
+        Date dob(day, month, year);
+        int age, nid;
+        cout << "Enter Age: ";
+        cin >> age;
+        cout << "Enter National ID: ";
+        cin >> nid;
+        c1[cuscount++] = new Customer(name, dob, age, nid);  // Add new customer
+        writecustomersfile();
+    }
+    void writeVehicleFile() {
+        fstream file;
+        file.open("vehicles.txt", ios::out);
+        file << vcount << endl;
+        for (int i = 0; i < vcount; ++i) {
+            file << v1[i]->getVehicleId() << endl;
+            file << v1[i]->getRegistrationNo() << endl;
+            file << v1[i]->getAvgMileage() << endl;
+            file << v1[i]->getLicenceType() << endl;
+            file << v1[i]->getFuelType() << endl;
+            file << v1[i]->getOverallRanking() << endl;
+            file << v1[i]->getManufacturingDate().getday() << endl;
+            file << v1[i]->getManufacturingDate().getmonth() << endl;
+            file << v1[i]->getManufacturingDate().getyear() << endl;
+            file << v1[i]->getStatus() << endl;
+        }
+        file.close();
+    }
+
+    void readVehicleFile() {
+        fstream file;
+        file.open("vehicles.txt", ios::in);
+
+        if (!file.is_open()) {
+            return;
+        }
+
+        string temp;
+        getline(file, temp);
+        vcount = stoi(temp);
+        if (v1 != nullptr) {
+            delete[]v1;
+        }
+        // Ensure v1 is initialized or reallocated if needed
+        v1 = new Vehicle * [size];
+
+        for (int i = 0; i < vcount; i++) {
+            // Read vehicle ID
+            getline(file, temp);
+            int vId = stoi(temp);
+
+            // Read registration number
+            getline(file, temp);
+            int registrationNo = stoi(temp);
+
+            // Read average mileage
+            getline(file, temp);
+            float avgMileage = stof(temp);
+
+            // Read license type
+            getline(file, temp);
+            char* licenceType = new char[temp.length() + 1];
+            copystr(licenceType, temp.c_str());
+
+            // Read fuel type
+            getline(file, temp);
+            char* fuelType = new char[temp.length() + 1];
+            copystr(fuelType, temp.c_str());
+
+            // Read overall ranking
+            getline(file, temp);
+            float overallRanking = stof(temp);
+
+            // Read manufacturing date
+            int day, month, year;
+            getline(file, temp);
+            day = stoi(temp);
+            getline(file, temp);
+            month = stoi(temp);
+            getline(file, temp);
+            year = stoi(temp);
+            Date manufacturingDate(day, month, year);
+
+            // Create vehicle object
+            v1[i] = new Vehicle(vId, registrationNo, avgMileage, licenceType, fuelType, overallRanking, manufacturingDate);
+
+            // Read and set status
+            getline(file, temp);
+            v1[i]->setStatus(stoi(temp));
+
+            // Clean up temporary char arrays
+            delete[] licenceType;
+            delete[] fuelType;
+        }
+
+        file.close();
+    }
+    void writecustomersfile() {
+        fstream file;
+        file.open("customers.txt", ios::out);
+        file << cuscount << endl;
+        for (int i = 0; i < cuscount; ++i) {
+            file << c1[i]->getName().getfname() << endl;
+            file << c1[i]->getName().getlname() << endl;
+            file << c1[i]->getDOB().getday() << endl;
+            file << c1[i]->getDOB().getmonth() << endl;
+            file << c1[i]->getDOB().getyear() << endl;
+            file << c1[i]->getage() << endl;
+            file << c1[i]->getnid() << endl;
+            file << c1[i]->getCustomerId() << endl;
+        }
+        file.close();
+        cout << "Customer details written to file successfully." << endl;
+    }
+    void readfile() {
+        fstream file;
+        file.open("customers.txt", ios::in);
+        if (!file.is_open()) {
+            return;
+        }
+        string temp, temp2;
+        getline(file, temp);
+        cuscount = stoi(temp);
+        if (c1 != nullptr) {
+            delete[]c1;
+        }
+        c1 = new Customer * [size2];
+        for (int i = 0; i < cuscount; i++) {
+            getline(file, temp); //read names
+            getline(file, temp2);
+            char* fN = new char[temp.length() + 1];
+            char* lN = new char[temp2.length() + 1];
+            int j = 0;
+            for (j = 0; j < temp.length(); j++) {
+                fN[j] = temp[j];
+            }
+            fN[temp.length()] = '\0';
+            for (j = 0; j < temp2.length(); j++) {
+                lN[j] = temp2[j];
+            }
+            lN[temp2.length()] = '\0';
+            Name Nam(fN, lN);
+            int day, month, year;
+            getline(file, temp);
+            day = stoi(temp);
+            getline(file, temp);
+            month = stoi(temp);
+            getline(file, temp);
+            year = stoi(temp);
+            Date dat(day, month, year);
+            getline(file, temp);
+            int age = stoi(temp);
+            getline(file, temp);
+            int nid = stoi(temp);
+            c1[i] = new Customer(Nam, dat, age, nid);
+            getline(file, temp);
+            c1[i]->setCustomerId(stoi(temp));
+        }
+        file.close();
+    }
+
+    void printcustomer() {
+        if (cuscount == 0) {
+            cout << "\nNo Customers Available." << endl;
+            return;
+        }
+        cout << "\nViewing All Customers:\n";
+        for (int i = 0; i < cuscount; ++i) {
+            cout << *(c1[i]) << endl;
+        }
+    }
+    void printcustomerSpecific(int ID) {
+        if (cuscount == 0) {
+            cout << "\nNo Customers Available." << endl;
+            return;
+        }
+        for (int i = 0; i < cuscount; ++i) {
+            if (c1[i]->getCustomerId() == ID) {
+                cout << *(c1[i]) << endl;
+                return;
+            }
+        }
+        cout << "Customer with same Id not found\n";
+    }
+
+    void highrateddrivers() {
+        bool found = false;
+        cout << "\nViewing all drivers with rating > 4.5:" << endl;
+        for (int i = 0; i < dcount; i++) {
+            if (d1[i]->getOverallRanking() > 4.5) {
+                cout << *(d1[i]) << endl;
+                found = true;
+            }
+        }
+        if (!found) {
+            cout << "No drivers found with rating > 4.5." << endl;
+        }
+    }
+    // Rank driver
+    void rankDriver() {
+        if (dcount == 0) {
+            cout << "\nNo Drivers Available to Rank." << endl;
+            return;
+        }
+        cout << "\nAvailable Drivers:\n";
+        for (int i = 0; i < dcount; ++i) {
+            cout << i + 1 << ". " << d1[i]->getName() << " (ID: " << d1[i]->getDriverId() << ")\n";
+        }
+        int choice;
+        cout << "Select a Driver to Rank (1-" << dcount << "): ";
+        cin >> choice;
+        while (choice < 1 || choice > dcount) {
+            cout << "Invalid Choice. Try Again: ";
+            cin >> choice;
+        }
+        float rank;
+        cout << "Enter a Rating for the Driver (0-5): ";
+        cin >> rank;
+        while (rank < 0 || rank > 5) {
+            cout << "Invalid Rating. Try Again (0-5): ";
+            cin >> rank;
+        }
+        d1[choice - 1]->setOverallRanking(rank);
+        cout << "Driver Rated Successfully!\n";
+    }
+    void addRide(Ride* r) {
+        s1[scount++] = r;
+        writeServicesFile();
+    }
+    void addDelivery(Delivery* r) {
+        s1[scount++] = r;
+        writeServicesFile();
+    }
+
+    void writeServicesFile() {
+        fstream file;
+        file.open("services.txt", ios::out);
+        file << scount << endl;
+        for (int i = 0; i < scount; ++i) {
+            file << s1[i]->getSource() << endl;
+            file << s1[i]->getDestination() << endl;
+            file << s1[i]->getDistance() << endl;
+
+            Date serviceDate = s1[i]->getBookingDate();
+            file << serviceDate.getday() << endl;
+            file << serviceDate.getmonth() << endl;
+            file << serviceDate.getyear() << endl;
+
+            mTime serviceTime = s1[i]->getBookingTime();
+            file << serviceTime.gethour() << endl;
+            file << serviceTime.getmin() << endl;
+
+            file << s1[i]->getStatus() << endl;
+            file << s1[i]->getFuelRate() << endl;
+            file << s1[i]->getCustomerId() << endl;
+            file << s1[i]->getDriverId() << endl;
+            file << s1[i]->getVehicleId() << endl;
+            file << s1[i]->getDriverRanking() << endl;
+            file << s1[i]->getVehicleRanking() << endl;
+            file << s1[i]->getType() << endl;
+
+            if (s1[i]->getType() == 1) {
+                Ride* ride = static_cast<Ride*>(s1[i]);
+                file << ride->getNoofPassengers() << endl;
+                file << ride->getRideType() << endl;
+            }
+            else if (s1[i]->getType() == 2) {
+                Delivery* delivery = static_cast<Delivery*>(s1[i]);
+                file << delivery->getGoodsWeight() << endl;
+                file << delivery->getGoodsType() << endl;
+            }
+        }
+        file.close();
+        cout << "Services details written to file successfully." << endl;
+    }
+
+    void readServicesFile() {
+        fstream file;
+        file.open("services.txt", ios::in);
+        if (!file.is_open()) {
+            cout << "Unable to open services file\n";
+            return;
+        }
+
+        string temp;
+        getline(file, temp);
+        scount = stoi(temp);
+        if (s1 != nullptr) {
+            delete[]s1;
+        }
+        s1 = new Service * [size4];
+
+        for (int i = 0; i < scount; i++) {
+            string source, destination, serviceType;
+            float distance, rate, driverRanking, vehicleRanking;
+            int customerId, driverId, vehicleId;
+            bool status;
+
+            getline(file, source);
+            getline(file, destination);
+            getline(file, temp);
+            distance = stof(temp);
+
+
+            int day, month, year;
+            getline(file, temp);
+            day = stoi(temp);
+            getline(file, temp);
+            month = stoi(temp);
+            getline(file, temp);
+            year = stoi(temp);
+            Date serviceDate(day, month, year);
+
+
+            int hour, minute;
+            getline(file, temp);
+            hour = stoi(temp);
+            getline(file, temp);
+            minute = stoi(temp);
+            mTime serviceTime(hour, minute);
+
+
+            getline(file, temp);
+            status = stoi(temp);
+            getline(file, temp);
+            rate = stof(temp);
+            getline(file, temp);
+            customerId = stoi(temp);
+            getline(file, temp);
+            driverId = stoi(temp);
+            getline(file, temp);
+            vehicleId = stoi(temp);
+            getline(file, temp);
+            driverRanking = stof(temp);
+            getline(file, temp);
+            vehicleRanking = stof(temp);
+
+            getline(file, serviceType);
+
+            /*if (s1[i]->getType() == 1) {
+                Ride* ride = static_cast<Ride*>(s1[i]);
+                file << ride->getNoofPassengers() << endl;
+                file << ride->getRideType() << endl;
+            }
+            else if (s1[i]->getType() == 2) {
+                Delivery* delivery = static_cast<Delivery*>(s1[i]);
+                file << delivery->getGoodsWeight() << endl;
+                file << delivery->getGoodsType() << endl;
+            }*/
+
+            if (stoi(serviceType) == 1) {
+                int passengers;
+                string rideType;
+
+                getline(file, temp);
+                passengers = stoi(temp);
+                getline(file, rideType);
+
+                s1[i] = new Ride(source.c_str(), destination.c_str(), distance,
+                    serviceDate, serviceTime, status, rate,
+                    customerId, driverId, vehicleId,
+                    driverRanking, vehicleRanking,
+                    passengers, rideType.c_str());
+            }
+            else {
+                float goodsWeight;
+                string goodsType;
+
+                getline(file, temp);
+                goodsWeight = stof(temp);
+                getline(file, goodsType);
+
+                s1[i] = new Delivery(source.c_str(), destination.c_str(), distance,
+                    serviceDate, serviceTime, status, rate,
+                    customerId, driverId, vehicleId,
+                    driverRanking, vehicleRanking,
+                    goodsWeight, goodsType.c_str());
+            }
+        }
+        file.close();
+    }
+
+    void viewServices() {
+        if (scount == 0) {
+            cout << "No Services Record Availaible\n";
+            return;
+        }
+        for (int i = 0; i < scount; i++) {
+            if (s1[i]->getType() == 1) {
+                Ride* ride = static_cast<Ride*>(s1[i]);
+                cout << *ride << endl;
+            }
+            else if (s1[i]->getType() == 2) {
+                Delivery* delivery = static_cast<Delivery*>(s1[i]);
+                cout << *delivery << endl;
+
+            }
+
+        }
+    }
+    void removeDriver(int id) {
+        for (int i = 0; i < dcount; i++) {
+
+            if (d1[i]->generate() == id) {
+
+                delete d1[i];
+
+                for (int j = i; j < dcount - 1; j++) {
+
+                    d1[j] = d1[j + 1];
+
+                }
+            }
+        }
+    }
+    ~TMS()
+    {
+        // Clean up dynamic memory
+        for (int i = 0; i < cuscount; i++) {
+
+            delete c1[i];
+        }
+        delete[] c1;
+        for (int i = 0; i < vcount; i++) {
+            delete v1[i];
+        }
+        delete[]v1;
+        for (int i = 0; i < dcount; i++) {
+            delete d1[i];
+        }
+        delete[]d1;
+    }
+};
+
+int main() {
+    TMS help;
+
+    int choice;
+
+    do {
+        cout << "\n--- Menu ---" << endl;
+        cout << "1. Add Customer" << endl;
+        cout << "2. Create a Service" << endl;
+        cout << "3. Create a Driver" << endl;
+        cout << "4. Create a Vehicle" << endl;
+        cout << "5. View All Customers" << endl;
+        cout << "6. View All Drivers" << endl;
+        cout << "7. View All Vehicles" << endl;
+        cout << "8. Rank your Driver" << endl;
+        cout << "9. View All Vehicles By Category" << endl;
+        cout << "10. View All drivers with multiple Licences" << endl;
+        cout << "11. View All Services" << endl;
+        cout << "12. Exit" << endl;
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        if (choice == 1) {
+            help.addCustomer();
+        }
+        else if (choice == 2) {
+            int customerId;
+            cout << "Enter Customer ID: ";
+            cin >> customerId;
+            Customer* selectedCustomer = nullptr;
+
+            for (int i = 0; i < help.cuscount; ++i) {
+                if (help.c1[i]->getCustomerId() == customerId) {
+                    selectedCustomer = help.c1[i];
+                    break;
+                }
+            }
+
+            if (selectedCustomer) {
+                cout << "Customer found: " << selectedCustomer->getName() << endl;
+
+                int serviceType;
+                cout << "Select service type: \n";
+                cout << "1. Ride\n";
+                cout << "2. Delivery\n";
+                cout << "Enter your choice: ";
+                cin >> serviceType;
+
+                if (serviceType == 1 || serviceType == 2) {
+                    // Collect detailed service information
+                    char source[100], destination[100];
+                    float distance;
+                    Date bookingDate;
+                    mTime bookingTime;
+                    float fuelRate;
+
+                    cout << "Enter Source Location: ";
+                    cin.ignore();
+                    cin.getline(source, 100);
+
+                    cout << "Enter Destination Location: ";
+                    cin.getline(destination, 100);
+
+                    cout << "Enter Distance (in km): ";
+                    cin >> distance;
+
+                    cout << "Enter Booking Date (DD MM YYYY): ";
+                    cin >> bookingDate;
+
+                    cout << "Enter Booking Time (HH MM): ";
+                    cin >> bookingTime;
+
+                    cout << "Enter Fuel Rate: ";
+                    cin >> fuelRate;
+
+                    // Create double pointer arrays to store available drivers and vehicles
+                    Driver** availableDrivers = new Driver * [help.dcount];
+                    Vehicle** availableVehicles = new Vehicle * [help.vcount];
+                    int driverCount = 0, vehicleCount = 0;
+
+                    // Filter and sort available drivers (same as before)
+                    for (int i = 0; i < help.dcount; ++i) {
+                        if (help.d1[i]->getStatus() == 1) {
+                            availableDrivers[driverCount++] = help.d1[i];
+                        }
+                    }
+
+                    for (int i = 0; i < driverCount; i++) {
+                        for (int j = 0; j < driverCount - i - 1; j++) {
+                            if (availableDrivers[j]->getOverallRanking() > availableDrivers[j + 1]->getOverallRanking()) {
+                                swap(availableDrivers[j], availableDrivers[j + 1]);
+                            }
+                        }
+                    }
+
+                    cout << "Available Drivers:\n";
+                    for (int i = 0; i < driverCount; ++i) {
+                        cout << i + 1 << ". " << availableDrivers[i]->getName()
+                            << " (ID: " << availableDrivers[i]->getDriverId()
+                            << ", Ranking: " << availableDrivers[i]->getOverallRanking() << ")\n";
+                    }
+
+                    // Filter and sort available vehicles (same as before)
+                    for (int i = 0; i < help.vcount; ++i) {
+                        if (help.v1[i]->getStatus() == false) { //false means free
+                            availableVehicles[vehicleCount++] = help.v1[i];
+                        }
+                    }
+
+                    for (int i = 0; i < vehicleCount; i++) {
+                        for (int j = 0; j < vehicleCount - i - 1; j++) {
+                            if (availableVehicles[j]->getOverallRanking() > availableVehicles[j + 1]->getOverallRanking()) {
+                                swap(availableVehicles[j], availableVehicles[j + 1]);
+                            }
+                        }
+                    }
+
+                    cout << "Available Vehicles:\n";
+                    for (int i = 0; i < vehicleCount; ++i) {
+                        cout << i + 1 << ". " << availableVehicles[i]->getLicenceType()
+                            << " (ID: " << availableVehicles[i]->getVehicleId()
+                            << ", Ranking: " << availableVehicles[i]->getOverallRanking() << ")\n";
+                    }
+
+                    int driverChoice, vehicleChoice;
+                    cout << "Select a driver by number: ";
+                    cin >> driverChoice;
+                    cout << "Select a vehicle by number: ";
+                    cin >> vehicleChoice;
+
+                    if (driverChoice < 1 || driverChoice > driverCount || vehicleChoice < 1 || vehicleChoice > vehicleCount) {
+                        cout << "Invalid choice!" << endl;
+                    }
+                    else {
+                        Driver* selectedDriver = availableDrivers[driverChoice - 1];
+                        Vehicle* selectedVehicle = availableVehicles[vehicleChoice - 1];
+
+                        if (serviceType == 1) {
+                            // Collect additional Ride-specific information
+                            int passengers;
+                            char rideType[50];
+
+                            cout << "Enter Number of Passengers: ";
+                            cin >> passengers;
+
+                            cout << "Enter Ride Type (intercity/intracity): ";
+                            cin.ignore();
+                            cin.getline(rideType, 50);
+
+                            // Create Ride with comprehensive constructor
+                            Ride* newRide = new Ride(
+                                source, destination, distance, bookingDate, bookingTime,
+                                false, fuelRate,
+                                selectedCustomer->getCustomerId(),
+                                selectedDriver->getDriverId(),
+                                selectedVehicle->getVehicleId(),
+                                selectedDriver->getOverallRanking(),
+                                selectedVehicle->getOverallRanking(),
+                                passengers, rideType, 1
+                            );
+
+                            // Mark vehicle and driver as unavailable
+                            selectedVehicle->setStatus(true);
+                            selectedDriver->setStatus(false);
+
+                            // Calculate and display ride fare
+                            double rideFare = selectedVehicle->calculateRideFare(newRide);
+                            cout << "Fare for the ride: Rs" << rideFare << endl;
+                            help.addRide(newRide);
+                        }
+                        else {
+                            // Collect additional Delivery-specific information
+                            float goodsWeight;
+                            char goodsType[50];
+
+                            cout << "Enter Goods Weight (in kg): ";
+                            cin >> goodsWeight;
+
+                            cout << "Enter Goods Type: ";
+                            cin.ignore();
+                            cin.getline(goodsType, 50);
+
+                            // Create Delivery with comprehensive constructor
+                            Delivery* newDelivery = new Delivery(
+                                source, destination, distance, bookingDate, bookingTime,
+                                false, fuelRate,
+                                selectedCustomer->getCustomerId(),
+                                selectedDriver->getDriverId(),
+                                selectedVehicle->getVehicleId(),
+                                selectedDriver->getOverallRanking(),
+                                selectedVehicle->getOverallRanking(),
+                                goodsWeight, goodsType, 2
+                            );
+
+                            // Mark vehicle and driver as unavailable
+                            selectedVehicle->setStatus(true);
+                            selectedDriver->setStatus(false);
+
+                            // Calculate and display delivery fare
+                            double deliveryFare = selectedVehicle->calculateDeliveryFare(newDelivery);
+                            cout << "Fare for the delivery: Rs" << deliveryFare << endl;
+                            help.addDelivery(newDelivery);
+                        }
+                    }
+
+                    // Cleanup the dynamically allocated memory
+                    delete[] availableDrivers;
+                    delete[] availableVehicles;
+                }
+                else {
+                    cout << "Invalid service type!" << endl;
+                }
+            }
+            else {
+                cout << "Customer with ID " << customerId << " not found." << endl;
+            }
+        }
+        else if (choice == 3) {
+            cout << "\nCreating a Driver" << endl;
+            help.addDriver();
+        }
+        else if (choice == 4) {
+            cout << "\nCreating a Vehicle" << endl;
+            help.addVehicle();
+        }
+        else if (choice == 5) {
+            help.printcustomer();
+        }
+        else if (choice == 6) {
+            help.printDriver();
+        }
+        else if (choice == 7) {
+            help.printvehicle();
+        }
+        else if (choice == 8) {
+            help.rankDriver();
+        }
+        else if (choice == 9) {
+            help.printvehiclecategory();
+        }
+        else if (choice == 10) {
+            help.printDriverMultipleLisences();
+        }
+        else if (choice == 11) {
+            cout << "Services" << endl;
+            help.viewServices();
+        }
+        else if (choice == 12) {
+            cout << "Exiting program..." << endl;
+        }
+        else {
+            cout << "Invalid choice. Please try again." << endl;
+        }
+    } while (choice != 12);
+
+    return 0;
+}
+
+
+// serice cancel service end
+// write service file 
